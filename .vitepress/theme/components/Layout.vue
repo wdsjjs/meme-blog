@@ -3,7 +3,6 @@ import DefaultTheme from 'vitepress/theme'
 import { onMounted } from 'vue'
 import CursorGlow from './CursorGlow.vue'
 import ThemeToggle from './ThemeToggle.vue'
-import Comment from './Comment.vue'
 import { useTheme } from '../composables/useTheme'
 
 const { Layout } = DefaultTheme
@@ -23,10 +22,6 @@ onMounted(() => {
 
     <template #layout-top>
       <CursorGlow />
-    </template>
-
-    <template #doc-after>
-      <Comment />
     </template>
   </Layout>
 </template>

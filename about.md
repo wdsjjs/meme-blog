@@ -20,7 +20,7 @@ location     → Shanghai, GMT+8
 
 ## Contact
 
-- GitHub: [@uyuc](https://github.com/uyuc)
-- Email: hello@uyuc.dev
+- GitHub: [@wdsjjs](https://github.com/wdsjjs)
+- Email: 2215834091@qq.com
 
 <!-- TODO(上线前): 把上面的 GitHub / Email 替换为你的真实联系方式 -->

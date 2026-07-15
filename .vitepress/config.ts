@@ -6,7 +6,7 @@ import { writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs'
  * ⚠️ 上线前必改:替换为你的真实域名(含 https://,结尾不要带斜杠)。
  * sitemap / canonical / Open Graph / RSS 全部复用此常量。
  */
-const SITE_URL = 'https://uyuc.dev'
+const SITE_URL = 'https://memetoken.cn'
 const SITE_TITLE = 'Uyuc'
 const SITE_DESC = '个人博客 — vibecoding 实验场'
 const OG_IMAGE = `${SITE_URL}/og.svg`
@@ -117,7 +117,7 @@ export default defineConfig({
     ],
     socialLinks: [
       // ⚠️ 替换为你的 GitHub 主页
-      { icon: 'github', link: 'https://github.com/uyuc' }
+      { icon: 'github', link: 'https://github.com/wdsjjs' }
     ],
     footer: {
       message: 'Built with VitePress + Vue 3',
