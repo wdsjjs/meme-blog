@@ -29,7 +29,7 @@ const ctx = {
   toggleTheme
 }
 
-const { lines, status, boot, execute } = useTerminal(ctx)
+const { lines, status, boot, execute, complete } = useTerminal(ctx)
 
 const inputEl = ref<HTMLInputElement | null>(null)
 const bodyEl = ref<HTMLElement | null>(null)
@@ -51,6 +51,18 @@ function onSubmit() {
   const v = currentInput.value
   currentInput.value = ''
   execute(v)
+}
+
+function onTab(e: KeyboardEvent) {
+  e.preventDefault()
+  const v = complete(currentInput.value)
+  if (v !== currentInput.value) {
+    currentInput.value = v
+    nextTick(() => {
+      const el = inputEl.value
+      if (el) el.setSelectionRange(v.length, v.length)
+    })
+  }
 }
 
 watch(lines, scrollToEnd, { deep: true })
@@ -120,6 +132,7 @@ onMounted(async () => {
               spellcheck="false"
               placeholder="type a command — try 'help'"
               @keydown.enter="onSubmit"
+              @keydown.tab.prevent="onTab"
             />
           </div>
           <div v-else-if="status === 'booting'" class="terminal-line">
@@ -131,8 +144,8 @@ onMounted(async () => {
     </div>
 
     <p class="hint" v-reveal="400">
-      <span class="hint-key">↑</span> try
-      <code>help</code> · <code>ls posts</code> · <code>cat hello-world</code> · <code>theme</code>
+      <span class="hint-key">Tab</span> 自动补全命令 / 文章 · 试试
+      <code>help</code> · <code>ls posts</code> · <code>cat </code>(再按 Tab)
     </p>
   </section>
 </template>

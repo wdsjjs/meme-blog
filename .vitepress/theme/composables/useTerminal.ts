@@ -33,6 +33,25 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 let lineIdCounter = 0
 const nextId = () => `line-${++lineIdCounter}`
 
+/** 终端支持的全部命令(用于 Tab 补全) */
+const COMMANDS = [
+  'help', 'whoami', 'ls', 'cat', 'theme', 'toggle',
+  'date', 'time', 'clear', 'cls', 'sudo', 'rm'
+]
+
+/** 多字符串的最长公共前缀 */
+function commonPrefix(arr: string[]): string {
+  if (!arr.length) return ''
+  let p = arr[0]
+  for (const s of arr) {
+    while (!s.startsWith(p)) {
+      p = p.slice(0, -1)
+      if (!p) return ''
+    }
+  }
+  return p
+}
+
 export function useTerminal(ctx: TerminalContext) {
   const lines = ref<TerminalLine[]>([])
   const status = ref<'booting' | 'ready' | 'executing'>('booting')
@@ -78,7 +97,7 @@ export function useTerminal(ctx: TerminalContext) {
       { id: nextId(), type: 'output-dim', text: '  help                show this list' },
       { id: nextId(), type: 'output-dim', text: '  whoami              show author intro' },
       { id: nextId(), type: 'output-dim', text: '  ls posts            list all posts' },
-      { id: nextId(), type: 'output-dim', text: '  cat <slug>          open a post (e.g. cat hello-world)' },
+      { id: nextId(), type: 'output-dim', text: '  cat <slug>          open a post (按 Tab 补全)' },
       { id: nextId(), type: 'output-dim', text: '  theme               toggle light / dark' },
       { id: nextId(), type: 'output-dim', text: '  date                current timestamp' },
       { id: nextId(), type: 'output-dim', text: '  clear               clear the screen' },
@@ -162,7 +181,7 @@ export function useTerminal(ctx: TerminalContext) {
             ctx.router.push(`/posts/${slug}`)
           } else {
             pushLine('output-error', `cat: ${slug}: no such post`)
-            pushLine('output-dim', '  try: ls posts')
+            pushLine('output-dim', '  try: ls posts,或按 Tab 补全文章名')
             pushLine('output', '')
           }
         }
@@ -199,10 +218,53 @@ export function useTerminal(ctx: TerminalContext) {
     status.value = 'ready'
   }
 
+  /**
+   * Tab 补全:返回补全后的输入值。
+   * - 有进展(前缀能补全):返回更长的输入
+   * - 无进展但多候选:把候选打印到终端,输入不变
+   */
+  function complete(input: string): string {
+    const tokens = input.trimStart().split(/\s+/).filter(Boolean)
+    const trailingSpace = /\s$/.test(input)
+    const isCommandPos = tokens.length <= 1 && !trailingSpace
+
+    let pool: string[] = []
+    if (isCommandPos) {
+      pool = COMMANDS
+    } else {
+      const cmd = tokens[0]
+      if (cmd === 'cat') pool = ctx.getPosts().map((p) => p.slug)
+      else if (cmd === 'ls') pool = ['posts']
+    }
+    if (!pool.length) return input
+
+    const lastToken = trailingSpace ? '' : (tokens[tokens.length - 1] || '')
+    const matches = pool.filter((c) => c.startsWith(lastToken))
+    if (!matches.length) return input
+
+    const prefix = commonPrefix(matches)
+    const head = input.slice(0, input.length - lastToken.length)
+    const completed = head + prefix
+
+    if (completed.length > input.length) {
+      // 命令补全到唯一值时,末尾补一个空格,方便继续输参数
+      if (matches.length === 1 && isCommandPos) return completed + ' '
+      return completed
+    }
+
+    // 已是公共前缀、无进展:多候选时列出来(bash 行为)
+    if (matches.length > 1) {
+      pushLine('output-dim', matches.map((m) => `  ${m}`).join('    '))
+      pushLine('output', '')
+    }
+    return input
+  }
+
   return {
     lines,
     status,
     boot,
-    execute
+    execute,
+    complete
   }
 }

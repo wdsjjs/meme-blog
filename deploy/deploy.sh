@@ -13,7 +13,7 @@
 set -euo pipefail
 
 SERVER_USER="root"             # SSH 用户
-SERVER_HOST="your-aliyun-ip"   # 阿里云公网 IP 或域名
+SERVER_HOST="47.109.101.112"    # 阿里云服务器 IP
 REMOTE_DIR="/var/www/memetoken"     # 与 nginx.conf 的 root 一致
 
 # 切到项目根目录(脚本在 deploy/ 下)
