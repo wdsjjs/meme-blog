@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 替换为你的真实域名
+Sitemap: https://uyuc.dev/sitemap.xml

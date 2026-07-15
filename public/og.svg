@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="78%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#00ff88" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#00ff88" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00ff88"/>
+      <stop offset="100%" stop-color="#00ff88" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0a0a0a"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- terminal window -->
+  <rect x="80" y="80" width="1040" height="470" rx="18" fill="#0f0f0f" stroke="#262626" stroke-width="1.5"/>
+  <line x1="80" y1="156" x2="1120" y2="156" stroke="#1c1c1c" stroke-width="1.5"/>
+
+  <!-- traffic lights -->
+  <circle cx="118" cy="118" r="8" fill="#ff5f56"/>
+  <circle cx="146" cy="118" r="8" fill="#ffbd2e"/>
+  <circle cx="174" cy="118" r="8" fill="#27c93f"/>
+  <text x="1080" y="124" text-anchor="end" fill="#4a4a4a" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="16">uyuc — zsh</text>
+
+  <!-- prompt -->
+  <text x="120" y="228" fill="#00ff88" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="26">➜</text>
+  <text x="158" y="228" fill="#6a6a6a" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="26">~</text>
+  <text x="196" y="228" fill="#c8c8c8" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="26">whoami</text>
+
+  <text x="120" y="300" fill="#5a5a5a" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="22">// building things on the open web</text>
+
+  <!-- brand -->
+  <text x="118" y="418" fill="#fafafa" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="92" font-weight="700" letter-spacing="-2">uyuc.dev</text>
+  <rect x="120" y="442" width="220" height="6" rx="3" fill="url(#bar)"/>
+
+  <text x="120" y="492" fill="#a8a8a8" font-family="'Inter', -apple-system, sans-serif" font-size="28">个人博客 · vibecoding 实验场</text>
+
+  <!-- caret -->
+  <rect x="548" y="372" width="16" height="56" fill="#00ff88" opacity="0.85"/>
+</svg>
