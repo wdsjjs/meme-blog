@@ -1,0 +1,48 @@
+backend:
+  name: github
+  repo: wdsjjs/meme-blog
+  branch: main
+
+site_url: https://www.memetoken.cn
+logo_url: /favicon.svg
+
+# 图片上传:提交到 public/media,构建后变成 /media/...
+media_folder: public/media
+public_folder: /media
+
+collections:
+  - name: posts
+    label: 文章
+    label_singular: 文章
+    folder: posts
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    identifier_field: slug
+    summary: '{{title}} · {{date}}'
+    fields:
+      - name: slug
+        label: 网址 (URL)
+        widget: string
+        required: true
+        hint: 只用小写英文、数字、连字符,如 my-first-post。决定文章地址 /posts/xxx。
+        pattern: ['^[a-z0-9][a-z0-9-]*$', '只允许小写英文、数字、连字符']
+      - name: title
+        label: 标题
+        widget: string
+      - name: date
+        label: 日期
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+      - name: excerpt
+        label: 摘要
+        widget: text
+        required: false
+        hint: 一句话简介,显示在文章列表和 RSS。
+      - name: body
+        label: 正文
+        widget: markdown
